@@ -8,37 +8,50 @@
 [
   {
     "bindings": {
-      "alt-l": "vim::GoToTab"
-    }
+      "alt-l": "vim::GoToTab",
+      "alt-h": "vim::GoToPreviousTab",
+      "alt-w": "pane::CloseActiveItem",
+    },
   },
   {
     "bindings": {
-      "alt-h": "vim::GoToPreviousTab"
-    }
+      "alt-f": "editor::ToggleFocus",
+      "alt-d": "terminal_panel::Toggle",
+      "alt-s": "project_panel::ToggleFocus",
+      "alt-a": "outline_panel::ToggleFocus",
+      "alt-g": "multi_workspace::ToggleWorkspaceSidebar",
+      "alt-x": "agent::Toggle"
+    },
   },
   {
     "bindings": {
-      "alt-f": "editor::ToggleFocus"
-    }
+      "alt-j": "project_symbols::Toggle",
+    },
   },
   {
     "bindings": {
-      "alt-d": "terminal_panel::Toggle"
-    }
+      "alt-]": "multi_workspace::NextProject",
+      "alt-[": "multi_workspace::PreviousProject",
+    },
   },
   {
+    "context": "Terminal",
     "bindings": {
-      "alt-s": "project_panel::ToggleFocus"
-    }
+      "alt-n": "workspace::NewTerminal",
+    },
   },
   {
+    "context": "Pane",
     "bindings": {
-      "alt-a": "outline_panel::ToggleFocus"
-    }
+      "alt->": "search::SelectNextMatch",
+      "alt-<": "search::SelectPreviousMatch",
+    },
   },
   {
+    "context": "Editor && (vim_mode == visual || vim_mode == normal) && !VimWaiting && !VimObject",
     "bindings": {
-      "alt-w": "pane::CloseActiveItem"
-    }
-  }
+      "p": ["vim::Paste", { "preserve_clipboard": true }],
+      "P": ["vim::Paste", { "before": true, "preserve_clipboard": true }],
+    },
+  },
 ]

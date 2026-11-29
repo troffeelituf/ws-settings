@@ -214,7 +214,7 @@
             "font_style": null,
             "font_weight": null
           },
-          "constructor": {
+          "old_constructor": {
             "color": "#C1CBE0FF",
             "font_style": null,
             "font_weight": null
@@ -385,6 +385,11 @@
             "font_weight": 400
           },
           "type": {
+            "color": "#D07277FF",
+            "font_style": null,
+            "font_weight": null
+          },
+          "constructor": {
             "color": "#D07277FF",
             "font_style": null,
             "font_weight": null

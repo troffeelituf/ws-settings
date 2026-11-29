@@ -17,22 +17,51 @@
 # options using:
 #     config nu --doc | nu-highlight | less -R
 
-$env.config.buffer_editor = "C:\\Program Files\\Notepad++\\notepad++.exe"
-$env.config.show_banner = false
+const NU_LIB_DIRS = [
+  'C:/manual/script'
+]
 
-export def --env xenv [] {
-    if not (".xenv" | path exists) {
-        print $"(ansi yellow)===>>  .xenv not found.  <<==="
-        return
+$env.config.buffer_editor = "nvim"
+$env.config.show_banner = false
+$env.config.edit_mode = "vi"
+$env.LANG = "en_US.UTF-8"
+
+use std/dirs
+use fm/fm.nu
+
+alias vim = nvim
+alias d = dirs
+alias da = dirs add
+alias dd = dirs drop
+alias dg = dirs goto
+alias dn = dirs next
+alias dp = dirs prev
+
+$env.config.keybindings ++= [{
+    name: custom_completion_menu
+    modifier: control
+    keycode: space
+    mode: [vi_insert, vi_normal]
+    event: { send: menu name: completion_menu }
+}]
+
+export def --env xenv [paths?: string] {
+    let valid_paths = if ($paths | is-not-empty) {
+        $paths | split row (char newline)
+    } else {
+        if not (".xenv" | path exists) {
+            print $"(ansi yellow)===>>  .xenv not found.  <<==="
+            return
+        }
+        open ".xenv" | lines
     }
 
     let valid_paths = (
-        open ".xenv"
-        | lines
+        $valid_paths
         | str trim
         | where { |p| $p != "" }
         | each { |pa|
-			let p = ($pa | str replace --all "/" "\\")
+            let p = ($pa | str replace --all "/" "\\")
             if ($p | path exists) {
                 print $"(ansi green)Path Loaded:(ansi reset)    ($p)"
                 $p
@@ -43,9 +72,7 @@ export def --env xenv [] {
         }
         | where { |p| $p != null }
     )
-
     $env.PATH = ($env.PATH | append $valid_paths | uniq)
-
     print $"(ansi b)===>>  .xenv loaded!  <<==="
 }
 
@@ -220,3 +247,56 @@ $env.config.explore = {
 }
 
 #### THEME ########################################################################################
+
+
+
+$env.config.menus ++= [
+  # Completion Menu
+    {
+        name: completion_menu
+        only_buffer_difference: false
+        marker: "| "
+        type: {
+            layout: columnar
+            columns: 4
+        }
+        style: {
+            text: { fg: $theme.green }                    # Softer text
+            selected_text: { attr: r }   # Strong accent
+            description_text: { fg: $theme.yellow }             # Nice highlight
+        }
+    }
+
+    # History Menu
+    {
+        name: history_menu
+        only_buffer_difference: true
+        marker: "? "
+        type: {
+            layout: list
+            page_size: 10
+        }
+        style: {
+            text: { fg: $theme.lavender }
+            selected_text: { attr: r }
+            description_text: { fg: $theme.yellow }
+        }
+    }
+
+    # Help Menu
+    {
+        name: help_menu
+        only_buffer_difference: true
+        marker: "? "
+        type: {
+            layout: description
+            columns: 4
+            description_rows: 10
+        }
+        style: {
+            text: { fg: $theme.lavender }
+            selected_text: { attr: r }
+            description_text: { fg: $theme.yellow }
+        }
+    }
+]
