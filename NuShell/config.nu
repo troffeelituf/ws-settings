@@ -45,6 +45,14 @@ $env.config.keybindings ++= [{
     event: { send: menu name: completion_menu }
 }]
 
+export def --env manual [path?: string] {
+  if ($path == null) {
+    cd "C:\\manual"
+  } else {
+    cd ("C:\\manual" | path join $path)
+  }
+}
+
 export def --env xenv [paths?: string] {
     let valid_paths = if ($paths | is-not-empty) {
         $paths | split row (char newline)
@@ -300,3 +308,4 @@ $env.config.menus ++= [
         }
     }
 ]
+
